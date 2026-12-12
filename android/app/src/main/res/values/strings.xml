@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RemoteDroid</string>
+    <string name="accessibility_label">RemoteDroid — kendali dari laptop</string>
+    <string name="accessibility_description">Mengizinkan laptop yang Anda setujui di aplikasi RemoteDroid untuk mengetuk, menggeser, menekan tombol Kembali/Beranda/Aplikasi terakhir, dan mengetikkan teks di HP ini selama sesi RemoteDroid berjalan. Layanan ini tidak membaca isi layar untuk dikirim ke mana pun; layar dikirim hanya ke laptop yang terhubung di jaringan Wi-Fi yang sama setelah Anda menyetujui koneksinya.</string>
+</resources>

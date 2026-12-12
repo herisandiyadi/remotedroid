@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemoteDroid — kendali Android</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>RemoteDroid</h1>
+  <p class="conn-status" role="status" aria-live="polite">
+    <span id="statusDot" class="dot" aria-hidden="true"></span>
+    <span id="status">Belum terhubung</span>
+  </p>
+</header>
+
+<main class="layout">
+  <section class="panel" aria-label="Panel kendali">
+    <form id="connect">
+      <label>Alamat IP HP
+        <input id="ip" type="text" inputmode="decimal" placeholder="192.168.1.100"
+               autocomplete="off" spellcheck="false" required>
+      </label>
+      <label>Kode pada HP
+        <input id="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+               placeholder="6 digit" autocomplete="off" required>
+      </label>
+      <div class="button-row">
+        <button type="submit" id="connectButton" class="primary">Hubungkan</button>
+        <button type="button" id="disconnectButton" disabled>Putuskan</button>
+      </div>
+    </form>
+
+    <div class="group">
+      <h2>Tombol HP</h2>
+      <div class="button-grid">
+        <button type="button" id="back" disabled>Kembali</button>
+        <button type="button" id="home" disabled>Beranda</button>
+        <button type="button" id="recents" disabled>Aplikasi terakhir</button>
+      </div>
+      <button type="button" id="screenshot" class="wide" disabled>Simpan tangkapan layar</button>
+    </div>
+
+    <div class="group">
+      <h2>Kirim teks</h2>
+      <div class="inline-row">
+        <input id="text" type="text" placeholder="Ketik lalu Enter" autocomplete="off" disabled>
+        <button type="button" id="send" disabled>Kirim</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>Kirim file ke HP</h2>
+      <input id="file" type="file" disabled>
+      <button type="button" id="upload" class="wide" disabled>Kirim file</button>
+      <div class="progress" aria-hidden="true"><div id="uploadBarFill" class="progress-fill"></div></div>
+      <p id="fileStatus" class="data-line" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="group">
+      <h2>File dari HP</h2>
+      <div class="progress" aria-hidden="true"><div id="downloadBarFill" class="progress-fill"></div></div>
+      <p id="downloadStatus" class="data-line" role="status" aria-live="polite">Belum ada file dari HP.</p>
+      <a id="downloadLink" class="download-link" download hidden>Unduh file</a>
+    </div>
+  </section>
+
+  <section class="viewer" aria-label="Layar HP">
+    <div id="screenWrap">
+      <img id="screen" alt="Layar HP — klik atau geser untuk mengendalikan" draggable="false" hidden>
+      <div id="placeholder">
+        <p class="placeholder-title">Layar HP belum tampil.</p>
+        <ol>
+          <li>Buka aplikasi RemoteDroid di HP.</li>
+          <li>Aktifkan layanan Aksesibilitas RemoteDroid di Pengaturan Android.</li>
+          <li>Mulai sesi di aplikasi, lalu izinkan perekaman layar pada dialog sistem.</li>
+          <li>Catat alamat IP dan kode 6 digit yang tampil di HP, isi di panel kendali, lalu tekan Hubungkan.</li>
+          <li>Setujui koneksi di HP bila diminta.</li>
+        </ol>
+        <p>Laptop dan HP harus berada di jaringan Wi-Fi/LAN yang sama.</p>
+      </div>
+    </div>
+    <dl class="databar">
+      <div><dt>Resolusi HP</dt><dd id="dataResolution">—</dd></div>
+      <div><dt>Frame diterima</dt><dd id="dataFrames">0</dd></div>
+      <div><dt>FPS</dt><dd id="dataFps">—</dd></div>
+      <div><dt>Frame terakhir</dt><dd id="dataLastFrame">—</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  Koneksi berjalan langsung di LAN tanpa enkripsi TLS — gunakan jaringan tepercaya.
+  Untuk berhenti, tekan Putuskan atau akhiri sesi di HP.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
